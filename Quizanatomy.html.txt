@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Anatomy PYQ Revision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            -webkit-tap-highlight-color: transparent;
+            background-color: #ffffff;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        .option-card:active { transform: scale(0.98); }
+        .animate-pop { animation: pop 0.3s ease-out forwards; }
+        @keyframes pop {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        /* Hide scrollbars but allow scrolling */
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+    <div id="app" class="w-full max-w-xl min-h-screen flex flex-col p-5">
+        
+        <!-- SCREEN 1: SPLASH (No branding here) -->
+        <div id="splash-screen" class="flex-1 flex flex-col items-center justify-center text-center animate-pop">
+            <div class="mb-10">
+                <div class="w-24 h-24 bg-blue-600 rounded-[2.5rem] flex items-center justify-center shadow-2xl shadow-blue-100">
+                    <i class="fas fa-skeleton text-white text-4xl"></i>
+                </div>
+            </div>
+            
+            <h1 class="text-4xl font-[900] text-slate-900 mb-2 tracking-tighter italic">Anatomy Quiz</h1>
+            <p class="text-blue-600 font-bold text-xs mb-12 uppercase tracking-[0.3em]">NEETPG / FMGE / INICET</p>
+            
+            <div class="bg-slate-50 p-8 rounded-[2.2rem] border border-slate-100 mb-12 w-full shadow-sm">
+                <p class="text-slate-800 font-bold text-lg mb-1">20 High-Yield Anatomy PYQs</p>
+                <p class="text-slate-400 text-sm font-medium italic">Standard exam-level revision.</p>
+            </div>
+
+            <button onclick="startQuiz()" class="w-full bg-blue-600 text-white font-black py-5 rounded-[2rem] text-xl shadow-xl shadow-blue-200 flex items-center justify-center gap-3 active:scale-95 transition-all">
+                START REVISION <i class="fas fa-play text-sm"></i>
+            </button>
+        </div>
+
+        <!-- SCREEN 2: MID-QUIZ BREAK (WHATSAPP - SKIPPABLE) -->
+        <div id="break-screen" class="hidden flex-1 flex flex-col items-center justify-center text-center animate-pop px-4">
+            <div class="w-20 h-20 bg-green-500 rounded-3xl flex items-center justify-center shadow-xl mb-8">
+                <i class="fab fa-whatsapp text-white text-4xl"></i>
+            </div>
+            <h2 class="text-2xl font-black text-slate-900 mb-2 tracking-tight">Halfway Point! 🎯</h2>
+            <p class="text-slate-500 text-sm mb-10 font-medium leading-relaxed">You've completed 10 questions. Join our channel for daily high-yield notes and MAGICBTR updates.</p>
+            
+            <div class="w-full space-y-4">
+                <a href="https://whatsapp.com/channel/0029VanTshI0LKZAZreeWS46" target="_blank" class="w-full bg-[#25D366] text-white font-black py-5 rounded-[2rem] text-lg shadow-xl flex items-center justify-center gap-3 active:scale-95 transition-all">
+                    JOIN CHANNEL <i class="fas fa-external-link-alt text-xs"></i>
+                </a>
+                
+                <button onclick="closeBreak()" class="w-full bg-slate-100 text-slate-500 font-black py-4 rounded-[2.2rem] text-xs uppercase tracking-widest active:scale-95 transition-all">
+                    Skip & Continue Quiz 💀
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: QUIZ (No Footers) -->
+        <div id="quiz-screen" class="hidden flex-1 flex flex-col animate-pop">
+            <div class="flex justify-between items-center pt-4 pb-2 px-1">
+                <div class="flex flex-col">
+                    <h2 class="text-xl font-black text-slate-800 tracking-tight leading-none">Anatomy</h2>
+                    <span id="progress-text" class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">1 OF 20</span>
+                </div>
+                <div class="flex gap-2">
+                    <span id="score-wrong" class="bg-red-50 text-red-500 px-3 py-1.5 rounded-full text-xs font-black border border-red-100 uppercase tracking-wider">✕ 0</span>
+                    <span id="score-right" class="bg-green-50 text-green-600 px-3 py-1.5 rounded-full text-xs font-black border border-green-100 uppercase tracking-wider">✓ 0</span>
+                </div>
+            </div>
+
+            <!-- Progress Tracker -->
+            <div id="progress-dots" class="flex gap-1 h-1.5 mt-4 mb-10 px-1"></div>
+
+            <!-- Question Area -->
+            <div class="flex-1 overflow-y-auto">
+                <p id="question-text" class="text-[1.1rem] font-bold text-slate-800 leading-snug mb-8 px-1"></p>
+                <div id="options-container" class="space-y-3 px-1"></div>
+
+                <!-- Feedback Area -->
+                <div id="feedback-container" class="hidden mt-6 p-5 bg-green-50 border-2 border-green-200 rounded-[1.8rem] animate-pop">
+                    <p class="text-green-700 font-black text-[10px] uppercase tracking-widest mb-2 flex items-center gap-2">
+                        <i class="fas fa-check-double"></i> Concept Revision
+                    </p>
+                    <p id="explanation-text" class="text-green-900 text-[13px] font-bold leading-relaxed italic"></p>
+                </div>
+            </div>
+
+            <!-- Next Button -->
+            <div class="mt-auto py-8">
+                <button id="next-btn" onclick="handleNextClick()" disabled class="w-full py-5 rounded-[2.5rem] font-black text-lg transition-all shadow-xl bg-slate-100 text-slate-300 cursor-not-allowed">
+                    Next
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: RESULTS -->
+        <div id="results-screen" class="hidden flex-1 flex flex-col items-center justify-center text-center animate-pop">
+            <div class="w-24 h-24 bg-blue-600 rounded-full flex items-center justify-center shadow-2xl mb-6 shadow-blue-100">
+                <i class="fas fa-medal text-white text-4xl"></i>
+            </div>
+            <h1 class="text-3xl font-[900] text-slate-900 mb-2 tracking-tighter italic">Revision Complete!</h1>
+            <p class="text-slate-400 font-bold mb-10 uppercase text-[10px] tracking-widest italic">Anatomy Mastery Assessment</p>
+
+            <div class="grid grid-cols-2 gap-4 w-full mb-8">
+                <div class="bg-green-50 p-7 rounded-[2.5rem] border-2 border-green-100">
+                    <div id="final-right" class="text-green-600 text-4xl font-black mb-1">0</div>
+                    <div class="text-green-800 text-[10px] font-black uppercase tracking-widest">Correct</div>
+                </div>
+                <div class="bg-red-50 p-7 rounded-[2.5rem] border-2 border-red-100">
+                    <div id="final-wrong" class="text-red-600 text-4xl font-black mb-1">0</div>
+                    <div class="text-red-800 text-[10px] font-black uppercase tracking-widest">Incorrect</div>
+                </div>
+            </div>
+
+            <!-- CREDITS BOX -->
+            <div class="bg-[#0f172a] rounded-[2.8rem] p-8 w-full text-white text-left shadow-2xl relative overflow-hidden group">
+                <p class="text-blue-400 font-black text-[11px] uppercase tracking-widest mb-3 italic">Curated By</p>
+                <h3 class="text-2xl font-black mb-1 leading-tight tracking-tight">Cerebellum Code - MAGICBTR</h3>
+                <p class="text-yellow-400 text-[14px] font-black mb-8 tracking-widest uppercase">PREPLADDER CODE: HARSJZ4E</p>
+                
+                <a href="https://whatsapp.com/channel/0029VanTshI0LKZAZreeWS46" target="_blank" class="w-full flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#128C7E] text-white font-black py-4 rounded-2xl transition-all active:scale-95 shadow-lg">
+                    JOIN WHATSAPP CHANNEL <i class="fab fa-whatsapp text-xl"></i>
+                </a>
+            </div>
+
+            <button onclick="location.reload()" class="mt-10 text-slate-300 font-black text-[11px] tracking-[0.3em] uppercase hover:text-blue-600 transition-colors">
+                Restart Session
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const QUESTIONS = [
+            { question: "Injury to the upper trunk of the brachial plexus (C5-C6) leads to which clinical deformity?", options: ["Claw hand", "Waiter's tip position", "Wrist drop", "Winged scapula"], correct: 1, explanation: "Erb's Palsy (C5-C6) presents with the arm hanging by the side, medially rotated, and the forearm extended and pronated (Waiter's tip position)." },
+            { question: "The structure passing through both the greater and lesser sciatic foramina is:", options: ["Piriformis muscle", "Obturator internus nerve", "Internal pudendal artery", "Superior gluteal nerve"], correct: 2, explanation: "Internal pudendal vessels and the pudendal nerve leave the pelvis via the greater sciatic foramen and re-enter via the lesser sciatic foramen." },
+            { question: "Which muscle is the landmark 'key' muscle of the gluteal region?", options: ["Gluteus maximus", "Piriformis", "Obturator externus", "Gemellus superior"], correct: 1, explanation: "Piriformis is the landmark muscle. It divides the greater sciatic notch into supra-piriform and infra-piriform compartments." },
+            { question: "The nerve of the first pharyngeal arch is:", options: ["Facial nerve", "Glossopharyngeal nerve", "Mandibular nerve", "Vagus nerve"], correct: 2, explanation: "Mandibular nerve (CN V3) is the nerve of the 1st arch. Facial nerve is for the 2nd arch." },
+            { question: "The artery of the SA node in most individuals (60%) is a branch of:", options: ["Right coronary artery", "Left circumflex artery", "Left anterior descending", "Posterior interventricular"], correct: 0, explanation: "In 60% of cases, the SA nodal artery arises from the RCA; in 40%, it arises from the LCX." },
+            { question: "Which muscle is NOT a part of the rotator cuff (SITS muscles)?", options: ["Supraspinatus", "Infraspinatus", "Teres major", "Subscapularis"], correct: 2, explanation: "Rotator cuff muscles are Supraspinatus, Infraspinatus, Teres MINOR, and Subscapularis." },
+            { question: "The deep inguinal ring is a defect in which layer?", options: ["External oblique aponeurosis", "Internal oblique muscle", "Transversalis fascia", "Peritoneum"], correct: 2, explanation: "Deep inguinal ring is an opening in the transversalis fascia. The superficial ring is in the external oblique aponeurosis." },
+            { question: "Winged scapula is caused by injury to which nerve?", options: ["Thoracodorsal nerve", "Long thoracic nerve", "Suprascapular nerve", "Axillary nerve"], correct: 1, explanation: "Long thoracic nerve (of Bell) supplies the Serratus anterior; injury leads to winging of the scapula." },
+            { question: "The ureter is constricted at all the following sites EXCEPT:", options: ["Pelvi-ureteric junction", "Crossing of iliac vessels", "Crossing of the vas deferens", "Uretero-vesical junction"], correct: 2, explanation: "Major constrictions are PUJ, pelvic brim (iliac vessel crossing), and entry into the bladder (UVJ)." },
+            { question: "Which foramen transmits the Middle Meningeal Artery?", options: ["Foramen Rotundum", "Foramen Ovale", "Foramen Spinosum", "Foramen Lacerum"], correct: 2, explanation: "Foramen Spinosum transmits the Middle Meningeal Artery and the nervous spinosus." },
+            { question: "The esophageal opening of the diaphragm is at the level of:", options: ["T8", "T10", "T12", "L1"], correct: 1, explanation: "The esophageal opening is at T10. T8 is Caval, and T12 is Aortic." },
+            { question: "The muscle responsible for abduction of the fingers is:", options: ["Palmar interossei", "Dorsal interossei", "Lumbricals", "Adductor pollicis"], correct: 1, explanation: "Dorsal Interossei Abduct (DAB); Palmar Interossei Adduct (PAD)." },
+            { question: "The structure forming the floor of the femoral triangle is:", options: ["Sartorius", "Pectineus", "Adductor longus", "Both B and C"], correct: 3, explanation: "The floor is formed medially to laterally by Adductor longus, Pectineus, Psoas major, and Iliacus." },
+            { question: "The thoracic duct begins as the cisterna chyli at which level?", options: ["T10", "T12", "L2", "L4"], correct: 2, explanation: "The thoracic duct starts at the level of the L1-L2 vertebrae as a saccular dilation called the cisterna chyli." },
+            { question: "Which nerve is known as the 'Musician's nerve'?", options: ["Median nerve", "Ulnar nerve", "Radial nerve", "Axillary nerve"], correct: 1, explanation: "Ulnar nerve is called the Musician's nerve as it controls the intrinsic muscles of the hand for fine movements." },
+            { question: "The most lateral structure in the femoral triangle is:", options: ["Femoral vein", "Femoral artery", "Femoral nerve", "Femoral canal"], correct: 2, explanation: "Lateral to medial: Nerve, Artery, Vein, Empty space (Canal). Mnemonic: NAVEL." },
+            { question: "Injury to the radial nerve in the spiral groove causes:", options: ["Claw hand", "Ape thumb deformity", "Wrist drop", "Pointing index"], correct: 2, explanation: "Radial nerve injury in the spiral groove results in paralysis of wrist extensors, leading to Wrist Drop." },
+            { question: "Which muscle of mastication is responsible for opening the mouth?", options: ["Masseter", "Temporalis", "Medial pterygoid", "Lateral pterygoid"], correct: 3, explanation: "Lateral pterygoid is the only muscle of mastication involved in opening the mouth (depression of the jaw)." },
+            { question: "The ligament preventing posterior displacement of the tibia on the femur is:", options: ["ACL", "PCL", "Medial collateral", "Oblique popliteal"], correct: 1, explanation: "PCL prevents posterior displacement of the tibia; ACL prevents anterior displacement." },
+            { question: "Levator ani is composed of all EXCEPT:", options: ["Puborectalis", "Pubococcygeus", "Iliococcygeus", "Coccygeus"], correct: 3, explanation: "Levator ani includes puborectalis, pubococcygeus, and iliococcygeus. Coccygeus is a separate muscle." }
+        ];
+
+        let currentIdx = 0;
+        let score = { right: 0, wrong: 0 };
+        let answered = false;
+
+        function startQuiz() {
+            document.getElementById('splash-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            initDots();
+            loadQuestion();
+        }
+
+        function initDots() {
+            const container = document.getElementById('progress-dots');
+            container.innerHTML = '';
+            for(let i=0; i<QUESTIONS.length; i++) {
+                const dot = document.createElement('div');
+                dot.className = "flex-1 h-full bg-slate-100 rounded-full transition-all duration-300";
+                container.appendChild(dot);
+            }
+        }
+
+        function loadQuestion() {
+            const q = QUESTIONS[currentIdx];
+            answered = false;
+            document.getElementById('question-text').innerText = q.question;
+            document.getElementById('progress-text').innerText = `${currentIdx + 1} OF ${QUESTIONS.length}`;
+            
+            const dots = document.querySelectorAll('#progress-dots div');
+            dots.forEach((dot, i) => {
+                if(i <= currentIdx) dot.classList.replace('bg-slate-100', 'bg-blue-600');
+            });
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = "option-card w-full text-left p-5 rounded-[1.8rem] border-2 border-slate-100 bg-white font-bold transition-all flex items-center gap-4 active:scale-98 shadow-sm";
+                btn.innerHTML = `<span class="w-8 h-8 flex items-center justify-center bg-slate-50 text-slate-400 rounded-lg text-[11px] font-black uppercase">${String.fromCharCode(65 + i)}</span> <span class="text-[15px] font-bold text-slate-700">${opt}</span>`;
+                btn.onclick = () => selectOption(i, btn);
+                container.appendChild(btn);
+            });
+
+            document.getElementById('feedback-container').classList.add('hidden');
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = true;
+            nextBtn.className = "w-full py-5 rounded-[2.5rem] font-black text-lg transition-all bg-slate-100 text-slate-300 cursor-not-allowed";
+        }
+
+        function selectOption(idx, btn) {
+            if (answered) return;
+            answered = true;
+            const q = QUESTIONS[currentIdx];
+            const isCorrect = idx === q.correct;
+
+            if (isCorrect) {
+                score.right++;
+                btn.classList.replace('border-slate-100', 'border-green-500');
+                btn.classList.add('bg-green-50', 'ring-4', 'ring-green-100');
+                btn.querySelector('span').classList.replace('bg-slate-50', 'bg-green-500');
+                btn.querySelector('span').classList.replace('text-slate-400', 'text-white');
+            } else {
+                score.wrong++;
+                btn.classList.replace('border-slate-100', 'border-red-500');
+                btn.classList.add('bg-red-50');
+                btn.querySelector('span').classList.replace('bg-slate-50', 'bg-red-500');
+                btn.querySelector('span').classList.replace('text-slate-400', 'text-white');
+                const correctBtn = document.getElementById('options-container').children[q.correct];
+                correctBtn.classList.replace('border-slate-100', 'border-green-500');
+                correctBtn.classList.add('bg-green-50');
+            }
+
+            document.getElementById('score-right').innerText = `✓ ${score.right}`;
+            document.getElementById('score-wrong').innerText = `✕ ${score.wrong}`;
+            document.getElementById('explanation-text').innerText = q.explanation;
+            document.getElementById('feedback-container').classList.remove('hidden');
+            
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = false;
+            nextBtn.className = "w-full py-5 rounded-[2.5rem] font-black text-lg transition-all shadow-xl bg-blue-600 text-white active:scale-95";
+        }
+
+        function handleNextClick() {
+            if (currentIdx === 9) { 
+                showBreak();
+            } else {
+                nextQuestion();
+            }
+        }
+
+        function showBreak() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('break-screen').classList.remove('hidden');
+        }
+
+        function closeBreak() {
+            document.getElementById('break-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            nextQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentIdx < QUESTIONS.length - 1) {
+                currentIdx++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+            document.getElementById('final-right').innerText = score.right;
+            document.getElementById('final-wrong').innerText = score.wrong;
+        }
+    </script>
+</body>
+</html>
+
